@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDEKHEA - La Mayordomía Digital que tu Iglesia necesita</title>
+    <meta name="description"
+        content="Centraliza la información de tu congregación, finanzas y eventos en una plataforma segura y fácil de usar.">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://idekhea.com/wp-content/uploads/Recurso-5@2x.png" type="image/png">
+
+    <!-- Fonts: Inter for distinct, clean look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7', // Primary Brand Blue
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Custom Utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #0284c7, #38bdf8);
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased text-slate-800 bg-slate-50 relative"
+    x-data="{ mobileMenuOpen: false, scrolled: false }" @scroll.window="scrolled = (window.pageYOffset > 20)">
+
+    <!-- Header -->
+    <header :class="scrolled ? 'bg-white/90 shadow-sm backdrop-blur-md' : 'bg-transparent'"
+        class="fixed w-full top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex justify-start lg:w-0 lg:flex-1">
+                    <a href="#">
+                        <img class="h-10 w-auto sm:h-12"
+                            src="https://idekhea.com/wp-content/uploads/Asset-4logoauspiciantesik.png" alt="IDEKHEA">
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-10">
+                    <a href="#inicio"
+                        class="text-base font-medium text-slate-500 hover:text-brand-600 transition-colors">Inicio</a>
+                    <a href="#problema"
+                        class="text-base font-medium text-slate-500 hover:text-brand-600 transition-colors">Beneficios</a>
+                    <a href="#caracteristicas"
+                        class="text-base font-medium text-slate-500 hover:text-brand-600 transition-colors">Características</a>
+                    <a href="#confianza"
+                        class="text-base font-medium text-slate-500 hover:text-brand-600 transition-colors">Seguridad</a>
+                </nav>
+
+                <!-- CTA Button Desktop -->
+                <div class="hidden md:flex items-center justify-end md:flex-1 lg:w-0">
+                    <a href="https://wa.me/593986566507?text=Hola%20IDEKHEA,%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20el%20sistema%20para%20iglesias."
+                        target="_blank"
+                        class="inline-flex items-center justify-center px-5 py-2.5 border border-transparent rounded-full shadow-sm text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 transition-all shadow-brand-500/30 hover:shadow-lg">
+                        <i class="fab fa-whatsapp mr-2 text-lg"></i> Contáctanos
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="-mr-2 -my-2 md:hidden">
+                    <button @click="mobileMenuOpen = true" type="button"
+                        class="bg-white rounded-md p-2 inline-flex items-center justify-center text-slate-400 hover:text-slate-500 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-brand-500">
+                        <span class="sr-only">Abrir menú</span>
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div x-show="mobileMenuOpen" x-transition:enter="duration-200 ease-out"
+            x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
+            x-transition:leave="duration-100 ease-in" x-transition:leave-start="opacity-100 scale-100"
+            x-transition:leave-end="opacity-0 scale-95"
+            class="absolute top-0 inset-x-0 p-2 transition transform origin-top-right md:hidden z-50">
+            <div class="rounded-lg shadow-lg ring-1 ring-black ring-opacity-5 bg-white divide-y-2 divide-slate-50">
+                <div class="pt-5 pb-6 px-5">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <img class="h-8 w-auto"
+                                src="https://idekhea.com/wp-content/uploads/Asset-4logoauspiciantesik.png"
+                                alt="IDEKHEA">
+                        </div>
+                        <div class="-mr-2">
+                            <button @click="mobileMenuOpen = false" type="button"
+                                class="bg-white rounded-md p-2 inline-flex items-center justify-center text-slate-400 hover:text-slate-500 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-brand-500">
+                                <span class="sr-only">Cerrar menú</span>
+                                <i class="fas fa-times text-2xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <nav class="grid gap-y-8">
+                            <a href="#inicio" @click="mobileMenuOpen = false"
+                                class="-m-3 p-3 flex items-center rounded-md hover:bg-slate-50">
+                                <span class="ml-3 text-base font-medium text-slate-900">Inicio</span>
+                            </a>
+                            <a href="#problema" @click="mobileMenuOpen = false"
+                                class="-m-3 p-3 flex items-center rounded-md hover:bg-slate-50">
+                                <span class="ml-3 text-base font-medium text-slate-900">Beneficios</span>
+                            </a>
+                            <a href="#caracteristicas" @click="mobileMenuOpen = false"
+                                class="-m-3 p-3 flex items-center rounded-md hover:bg-slate-50">
+                                <span class="ml-3 text-base font-medium text-slate-900">Características</span>
+                            </a>
+                            <a href="#confianza" @click="mobileMenuOpen = false"
+                                class="-m-3 p-3 flex items-center rounded-md hover:bg-slate-50">
+                                <span class="ml-3 text-base font-medium text-slate-900">Seguridad</span>
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+                <div class="py-6 px-5 space-y-6">
+                    <a href="https://wa.me/593986566507?text=Hola%20IDEKHEA,%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20el%20sistema%20para%20iglesias."
+                        target="_blank"
+                        class="w-full flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-brand-600 hover:bg-brand-700">
+                        <i class="fab fa-whatsapp mr-2"></i> Contáctanos
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div id="inicio" class="relative bg-white overflow-hidden pt-24 pb-16 lg:pt-32 lg:pb-24">
+        <div class="absolute inset-0">
+            <div
+                class="absolute inset-y-0 right-0 w-1/2 bg-brand-50 rounded-l-3xl transform translate-x-1/2 opacity-30 sm:opacity-50">
+            </div>
+        </div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <span class="block text-sm font-semibold tracking-wide text-brand-600 uppercase mb-2">CRM para
+                    Iglesias</span>
+                <h1 class="text-4xl tracking-tight font-extrabold text-slate-900 sm:text-5xl md:text-6xl">
+                    <span class="block xl:inline">La Mayordomía Digital</span>
+                    <span class="block gradient-text">que tu Iglesia necesita.</span>
+                </h1>
+                <p class="mt-3 max-w-md mx-auto text-base text-slate-500 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl">
+                    Centraliza la información de tu congregación, finanzas y eventos en una plataforma segura y fácil de
+                    usar. Deja el caos administrativo y enfócate en lo eterno.
+                </p>
+                <div class="mt-5 max-w-md mx-auto sm:flex sm:justify-center md:mt-8">
+                    <div class="rounded-md shadow">
+                        <a href="https://wa.me/593986566507?text=Hola%20IDEKHEA,%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20el%20sistema%20para%20iglesias."
+                            target="_blank"
+                            class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-brand-600 hover:bg-brand-700 md:py-4 md:text-lg transition-all transform hover:-translate-y-1 hover:shadow-xl">
+                            <i class="fab fa-whatsapp mr-2 text-2xl"></i> Solicitar Información
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Browser Window Showcase -->
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20 -mt-10 lg:-mt-16">
+        <div
+            class="relative rounded-xl shadow-2xl bg-slate-800 border-4 border-slate-900 overflow-hidden ring-1 ring-white/10">
+            <!-- Browser Header -->
+            <div class="bg-slate-100 flex items-center px-4 py-3 border-b border-slate-200">
+                <div class="flex space-x-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                </div>
+                <div class="flex-1 text-center">
+                    <div
+                        class="bg-white rounded-md py-1 px-3 text-xs text-slate-400 inline-block w-64 shadow-sm border border-slate-100">
+                        <i class="fas fa-lock text-xs mr-1"></i> app.idekhea.com/dashboard
+                    </div>
+                </div>
+            </div>
+            <!-- Browser Body with Carousel -->
+            <div class="relative aspect-[16/9] bg-slate-50 overflow-hidden group" x-data="{ 
+                    activeSlide: 0,
+                    slides: [
+                        { img: 'https://churchcrm.io/images/screen-dashboard.png', title: 'Dashboard General' },
+                        { img: 'https://churchcrm.io/images/screen-person-list.png', title: 'Directorio de Miembros' },
+                        { img: 'https://churchcrm.io/images/screen-finance.png', title: 'Finanzas y Diezmos' },
+                        { img: 'https://churchcrm.io/images/screen-sundayschool.png', title: 'Escuela Dominical' }
+                    ],
+                    next() { this.activeSlide = (this.activeSlide === this.slides.length - 1) ? 0 : this.activeSlide + 1 },
+                    prev() { this.activeSlide = (this.activeSlide === 0) ? this.slides.length - 1 : this.activeSlide - 1 },
+                    autoPlay() { setInterval(() => { this.next() }, 5000) }
+                 }" x-init="autoPlay()">
+
+                <!-- Slides -->
+                <template x-for="(slide, index) in slides" :key="index">
+                    <div x-show="activeSlide === index" x-transition:enter="transition ease-out duration-500"
+                        x-transition:enter-start="opacity-0 transform scale-95"
+                        x-transition:enter-end="opacity-100 transform scale-100"
+                        x-transition:leave="transition ease-in duration-300"
+                        x-transition:leave-start="opacity-100 transform scale-100"
+                        x-transition:leave-end="opacity-0 transform scale-95" class="absolute inset-0 w-full h-full">
+                        <img :src="slide.img" :alt="slide.title" class="object-cover w-full h-full object-top">
+
+                        <!-- Caption Overlay -->
+                        <div
+                            class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <h3 x-text="slide.title" class="text-xl font-bold"></h3>
+                            <p class="text-sm text-slate-200">Módulo Integrado</p>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Controls -->
+                <button @click="prev()"
+                    class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full backdrop-blur-sm transition-all focus:outline-none opacity-0 group-hover:opacity-100">
+                    <i class="fas fa-chevron-left text-xl"></i>
+                </button>
+                <button @click="next()"
+                    class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full backdrop-blur-sm transition-all focus:outline-none opacity-0 group-hover:opacity-100">
+                    <i class="fas fa-chevron-right text-xl"></i>
+                </button>
+
+                <!-- Indicators -->
+                <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                    <template x-for="(slide, index) in slides" :key="index">
+                        <button @click="activeSlide = index"
+                            :class="activeSlide === index ? 'bg-white w-6' : 'bg-white/50 w-2 hover:bg-white/80'"
+                            class="h-2 rounded-full transition-all duration-300 focus:outline-none"></button>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Problem vs Solution -->
+    <div id="problema" class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-base text-brand-600 font-semibold tracking-wide uppercase">El Cambio</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                    Del caos al orden
+                </p>
+                <p class="mt-4 max-w-2xl text-xl text-slate-500 mx-auto">
+                    ¿Te sientes abrumado por hojas de cálculo interminables y papeles perdidos?
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- The Current Pain -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 -mr-4 -mt-4 w-24 h-24 bg-red-50 rounded-full flex items-center justify-center">
+                        <i class="fas fa-times text-red-500 text-3xl opacity-50"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">El Caos Manual</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-times-circle text-red-400 mt-1 mr-3"></i>
+                            <span class="text-slate-600">Datos dispersos en cuadernos y Excel.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-times-circle text-red-400 mt-1 mr-3"></i>
+                            <span class="text-slate-600">Reportes financieros que tardan horas.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-times-circle text-red-400 mt-1 mr-3"></i>
+                            <span class="text-slate-600">Miembros "olvidados" sin seguimiento.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- The Transition -->
+                <div class="hidden lg:flex items-center justify-center">
+                    <div class="text-center">
+                        <div
+                            class="w-16 h-16 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse">
+                            <i class="fas fa-arrow-right text-2xl"></i>
+                        </div>
+                        <p class="font-medium text-brand-800">Transformación Digital</p>
+                    </div>
+                </div>
+
+                <!-- The Solution -->
+                <div
+                    class="bg-white rounded-2xl p-8 shadow-lg border-t-4 border-brand-500 relative transform transition hover:-translate-y-1 duration-300">
+                    <div
+                        class="absolute top-0 right-0 -mr-4 -mt-4 w-24 h-24 bg-brand-50 rounded-full flex items-center justify-center">
+                        <i class="fas fa-check text-brand-500 text-3xl opacity-50"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">El Orden IDEKHEA</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-brand-500 mt-1 mr-3"></i>
+                            <span class="text-slate-600">Todo en la nube y accesible 24/7.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-brand-500 mt-1 mr-3"></i>
+                            <span class="text-slate-600">Finanzas claras con un solo clic.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-brand-500 mt-1 mr-3"></i>
+                            <span class="text-slate-600">Seguimiento pastoral efectivo.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Grid -->
+    <div id="caracteristicas" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-extrabold text-slate-900 sm:text-4xl">
+                    Todo lo que necesitas para administrar tu iglesia
+                </h2>
+                <p class="mt-4 text-xl text-slate-500">
+                    Herramientas diseñadas pensando en el ministerio.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                <!-- Feature 1 -->
+                <div
+                    class="relative group bg-white p-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-brand-500 rounded-lg hover:bg-slate-50 transition-colors">
+                    <div
+                        class="flex items-center justify-center h-12 w-12 rounded-md bg-brand-500 text-white mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-users text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-slate-900">
+                        Gestión de Membresía
+                    </h3>
+                    <p class="mt-2 text-base text-slate-500">
+                        Directorio completo con fotos, núcleos familiares y estados de membresía actualizados.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div
+                    class="relative group bg-white p-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-brand-500 rounded-lg hover:bg-slate-50 transition-colors">
+                    <div
+                        class="flex items-center justify-center h-12 w-12 rounded-md bg-brand-500 text-white mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-chart-line text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-slate-900">
+                        Finanzas Claras
+                    </h3>
+                    <p class="mt-2 text-base text-slate-500">
+                        Registro transparente de diezmos y ofrendas. Genera reportes contables sin ser contador.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div
+                    class="relative group bg-white p-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-brand-500 rounded-lg hover:bg-slate-50 transition-colors">
+                    <div
+                        class="flex items-center justify-center h-12 w-12 rounded-md bg-brand-500 text-white mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-calendar-check text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-slate-900">
+                        Eventos y Asistencia
+                    </h3>
+                    <p class="mt-2 text-base text-slate-500">
+                        Calendario de actividades y control de asistencia (check-in) para evaluar la salud de la
+                        iglesia.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div
+                    class="relative group bg-white p-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-brand-500 rounded-lg hover:bg-slate-50 transition-colors">
+                    <div
+                        class="flex items-center justify-center h-12 w-12 rounded-md bg-brand-500 text-white mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-comments text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-slate-900">
+                        Grupos Pequeños
+                    </h3>
+                    <p class="mt-2 text-base text-slate-500">
+                        Administra células de estudio, escuelas dominicales y programas de discipulado eficazmente.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trust / Why Layout using Image -->
+    <div id="confianza" class="relative bg-slate-900 py-16 sm:py-24">
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20">
+            <img src="https://images.unsplash.com/photo-1455849318743-b2233052fcff?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
+                alt="Background" class="w-full h-full object-cover">
+        </div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl mb-8">
+                ¿Por qué confiar en nosotros?
+            </h2>
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                    <div class="text-brand-400 mb-4 text-4xl"><i class="fas fa-headset"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Soporte Técnico Humano</h3>
+                    <p class="text-slate-300">Nada de robots. Habla con Jordy o Heidi cuando necesites ayuda real.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                    <div class="text-brand-400 mb-4 text-4xl"><i class="fas fa-server"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Copias de Seguridad</h3>
+                    <p class="text-slate-300">Tus datos están seguros con copias diarias automáticas. Tu tranquilidad es
+                        primero.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                    <div class="text-brand-400 mb-4 text-4xl"><i class="fas fa-user-shield"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Privacidad Garantizada</h3>
+                    <p class="text-slate-300">Implementamos estándares de seguridad para proteger la información
+                        sensible.</p>
+                </div>
+            </div>
+
+            <div class="mt-12">
+                <p class="text-xl text-slate-300 mb-6">¿Listo para modernizar la gestión de tu iglesia?</p>
+                <a href="https://wa.me/593986566507?text=Hola%20IDEKHEA,%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20el%20sistema%20para%20iglesias."
+                    target="_blank"
+                    class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-brand-900 bg-white hover:bg-brand-50 md:py-4 md:text-lg transition-all shadow-lg hover:shadow-xl">
+                    <i class="fab fa-whatsapp mr-2 text-2xl text-green-500"></i> Solicitar Demo Gratis
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact / Footer -->
+    <footer class="bg-white border-t border-slate-200 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <!-- Branding -->
+                <div class="col-span-1">
+                    <img class="h-10 w-auto mb-4"
+                        src="https://idekhea.com/wp-content/uploads/Asset-4logoauspiciantesik.png" alt="IDEKHEA Logo">
+                    <p class="text-slate-500 text-sm">
+                        Facilitando la administración eclesiástica para que puedas enfocarte en el ministerio.
+                    </p>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-span-1">
+                    <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4">Contacto</h4>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex items-center"><i class="fas fa-phone mr-3 text-brand-500"></i> Jordy: 098 656
+                            507</li>
+                        <li class="flex items-center"><i class="fas fa-phone mr-3 text-brand-500"></i> Heidi: 096 952
+                            8555</li>
+                        <li class="flex items-center"><i class="fas fa-envelope mr-3 text-brand-500"></i>
+                            ventas@idekhea.com</li>
+                        <li class="flex items-center"><i class="fas fa-map-marker-alt mr-3 text-brand-500"></i> Av.
+                            Manabí y Galápagos</li>
+                    </ul>
+                </div>
+
+                <!-- Links -->
+                <div class="col-span-1">
+                    <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4">Enlaces Rápidos</h4>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li><a href="#inicio" class="hover:text-brand-600">Inicio</a></li>
+                        <li><a href="#problema" class="hover:text-brand-600">Beneficios</a></li>
+                        <li><a href="https://wa.me/593986566507?text=Hola%20IDEKHEA,%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20el%20sistema%20para%20iglesias."
+                                class="hover:text-brand-600">Solicitar Demo</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-200 pt-8 text-center">
+                <p class="text-base text-slate-400">
+                    &copy; 2026 IDEKHEA. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
